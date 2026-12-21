@@ -8,7 +8,7 @@ export default function AdminDashboard() {
   const [logs, setLogs] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch('http://localhost:5001/api/admin/stats', {
+    fetch((import.meta.env.VITE_API_URL || 'http://localhost:5001/api') + '/admin/stats', {
       headers: { Authorization: `Bearer ${localStorage.getItem('sc_token')}` },
     })
       .then(res => res.json())
@@ -16,7 +16,7 @@ export default function AdminDashboard() {
         if (data.success) setStats(data.stats);
       });
 
-    fetch('http://localhost:5001/api/admin/audit-logs', {
+    fetch((import.meta.env.VITE_API_URL || 'http://localhost:5001/api') + '/admin/audit-logs', {
       headers: { Authorization: `Bearer ${localStorage.getItem('sc_token')}` },
     })
       .then(res => res.json())

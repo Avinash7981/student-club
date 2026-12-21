@@ -178,50 +178,13 @@ async function seed(): Promise<void> {
   console.log('Events created');
 
   // Seed some registrations for AI Hackathon
-  const teams = [
-    {
-      teamName: "Storm Chasers",
-      teamLeader: { fullName: 'Avinash Kumar', rollNumber: '25MVCSDR0186', email: 'avinash@college.edu', phone: '9876543210', department: 'CSE', year: '3rd Year' },
-      members: [
-        { fullName: 'Rehan Siddiqi', rollNumber: '25MVCSDR0234', email: 'rehan@college.edu', department: 'CSE', year: '3rd Year' },
-        { fullName: 'Sneha Siri', rollNumber: '25MVCSDR0274', email: 'sneha@college.edu', department: 'IT', year: '3rd Year' },
-        { fullName: 'Kathroju Gamani', rollNumber: '25MVCSDR0305', email: 'gamani@college.edu', department: 'CSE', year: '2nd Year' },
-      ],
-    },
-    {
-      teamName: "Nova Minds",
-      teamLeader: { fullName: 'Priya Sharma', rollNumber: '25MVCSDR0112', email: 'priya@college.edu', phone: '9876541234', department: 'AIDS', year: '3rd Year' },
-      members: [
-        { fullName: 'Ravi Teja', rollNumber: '25MVCSDR0145', email: 'ravi@college.edu', department: 'AIDS', year: '3rd Year' },
-        { fullName: 'Ananya Reddy', rollNumber: '25MVCSDR0167', email: 'ananya@college.edu', department: 'CSE', year: '2nd Year' },
-        { fullName: 'Kiran Babu', rollNumber: '25MVCSDR0189', email: 'kiran@college.edu', department: 'IT', year: '3rd Year' },
-      ],
-    },
-    {
-      teamName: "Code Warriors",
-      teamLeader: { fullName: 'Sai Kiran', rollNumber: '25MVCSDR0221', email: 'saikiran@college.edu', phone: '9876549876', department: 'CSE', year: '4th Year' },
-      members: [
-        { fullName: 'Meghana Rao', rollNumber: '25MVCSDR0256', email: 'meghana@college.edu', department: 'CSE', year: '4th Year' },
-        { fullName: 'Vishnu Vardhan', rollNumber: '25MVCSDR0278', email: 'vishnu@college.edu', department: 'ECE', year: '3rd Year' },
-      ],
-    },
-    {
-      teamName: "Quantum Leap",
-      teamLeader: { fullName: 'Divya Nair', rollNumber: '25MVCSDR0301', email: 'divya@college.edu', phone: '9876547654', department: 'IT', year: '2nd Year' },
-      members: [
-        { fullName: 'Arjun Patel', rollNumber: '25MVCSDR0323', email: 'arjun@college.edu', department: 'IT', year: '2nd Year' },
-        { fullName: 'Rohit Verma', rollNumber: '25MVCSDR0345', email: 'rohit@college.edu', department: 'CSE', year: '2nd Year' },
-        { fullName: 'Swati Gupta', rollNumber: '25MVCSDR0367', email: 'swati@college.edu', department: 'AIDS', year: '3rd Year' },
-      ],
-    },
-    {
-      teamName: "Neural Ninjas",
-      teamLeader: { fullName: 'Akash Singh', rollNumber: '25MVCSDR0389', email: 'akash@college.edu', phone: '9876543456', department: 'CSE', year: '3rd Year' },
-      members: [
-        { fullName: 'Tanvi Mehta', rollNumber: '25MVCSDR0401', email: 'tanvi@college.edu', department: 'IT', year: '3rd Year' },
-      ],
-    },
-  ];
+  const teams = ['Storm Chasers','Nova Minds','Code Warriors','Quantum Leap','Neural Ninjas'].map((teamName,index) => {
+    const member = (n: number) => ({
+      fullName: 'Demo Student ' + n, rollNumber: 'SAMPLE' + n,
+      email: 'student' + n + '@example.invalid', department:'CSE', year:'3rd Year'
+    });
+    return {teamName,teamLeader:member(index*3+1),members:[member(index*3+2),member(index*3+3)]};
+  });
 
   let teamCounter = 0;
   for (const t of teams) {

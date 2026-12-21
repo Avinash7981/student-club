@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
 export interface ITeamMember {
+  studentId?: string;
   fullName: string;
   rollNumber: string;
   email: string;
@@ -28,6 +29,7 @@ export interface IRegistration extends Document {
 }
 
 const TeamMemberSchema = new Schema<ITeamMember>({
+  studentId: {type: String},
   fullName: { type: String, required: true, trim: true },
   rollNumber: { type: String, required: true, trim: true },
   email: { type: String, required: true, lowercase: true },

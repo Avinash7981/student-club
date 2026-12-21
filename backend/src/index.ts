@@ -35,6 +35,12 @@ app.use('/api/registrations', registrationRoutes);
 app.use('/api/export', exportRoutes);
 app.use('/api/admin', adminRoutes);
 
+if (process.env.PUBLIC_DEMO === 'true') {
+  const publicDir = require('node:path').resolve(__dirname, '../../frontend/dist');
+  app.use(express.static(publicDir));
+  app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => res.sendFile(publicDir + '/index.html'));
+}
+
 // Error handling
 app.use(notFound);
 app.use(errorHandler);
