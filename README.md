@@ -1,78 +1,33 @@
-# Student Club Event Management System
+# Student Club
 
-A comprehensive event management platform tailored for college clubs, organizers, and students. The platform streamlines the complete lifecycle of campus events—from event creation and multi-member team registrations to live QR-based check-ins and performance export reporting.
+[Browse campus events](https://student-club-avinash7981.onrender.com)
 
-## 🚀 Key Features
+Student Club brings campus event discovery, team registration and attendance tracking into one application. The public demo starts with four example events and fictional team registrations.
 
-### For Students
-- **Dedicated Dashboard:** Browse available events, track registered events, and view upcoming schedules.
-- **Team Registrations:** Easily register for events solo or form teams up to the event's capacity.
-- **Digital Check-In:** Use your mobile device to check in via QR code or a unique session token for live events.
+## Try the demo
 
-### For Organizers & Admins
-- **Role-Based Authentication:** Distinct login experiences and permissions for Organizers and System Admins.
-- **Event Lifecycle Management:** Create, publish, draft, and cancel events, specifying venue, team sizes, and deadlines.
-- **Live Attendance Dashboard:** Monitor real-time statistics of students checking in during an active event window.
-- **Reports & Exporting:** Generate detailed participant lists and attendance reports as Excel (.xlsx), CSV, and PDF formats.
+- Browse upcoming events, filter by category and open an event to see its schedule, venue and registration rules.
+- To try an organizer view, choose the organizer sign-in and use the sample account `tech@college.edu` with the demo password `password123`.
+- Use fictional details only. The demo database is shared and temporary. Records can be seen by demo organizers and disappear when the service restarts.
 
-### System-Wide
-- **Modern Interface:** Premium warm-editorial styling with seamless Light & Dark Mode.
-- **Idempotent Seeding:** Fully configured demo environment mimicking a live university ecosystem.
+## Run locally
 
-## 🛠 Tech Stack
+Use Node.js 22 and npm. The first run downloads a compatible MongoDB binary.
 
-- **Frontend:** React, TypeScript, Vite
-- **Backend:** Node.js, Express, TypeScript
-- **Database:** MongoDB & Mongoose
-- **File Generation:** ExcelJS, PDFKit
+```sh
+(cd frontend && npm ci && VITE_API_URL=/api npm run build)
+cd backend
+npm ci
+npm run build
+node demo.cjs
+```
 
-## 📦 Getting Started
+Open [localhost](http://localhost:5001/). Check [API health](http://localhost:5001/api/health) for the database connection and [published events](http://localhost:5001/api/events) for the seeded list.
 
-### Prerequisites
-- Node.js (v16+)
-- MongoDB (Running locally on `mongodb://localhost:27017` or a cloud cluster)
+## Project structure
 
-### Installation
+The React and TypeScript frontend uses Vite. The Express API uses Mongoose, signed sessions and role-specific routes for organizers, administrators and students. The hosted launcher starts a fresh loopback-only MongoDB instance, seeds it and serves the frontend from Express.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Avinash7981/student-club.git
-   cd student-club
-   ```
+For development against a separate MongoDB instance, configure `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL` and `PORT` privately and use `npm run dev` in both folders. **The seed script clears existing organizers, registrations and events.** Run it only on a disposable database.
 
-2. **Setup the Backend**
-   ```bash
-   cd backend
-   npm install
-   
-   # Add your environment variables (e.g. JWT_SECRET, MONGODB_URI, PORT=5001) in backend/.env
-   
-   # Seed the database with demo accounts & events
-   npm run seed
-   
-   # Start the backend server
-   npm run dev
-   ```
-
-3. **Setup the Frontend**
-   ```bash
-   cd ../frontend
-   npm install
-   
-   # Start the frontend dev server (runs on port 5173 by default)
-   npm run dev
-   ```
-
-## 🔐 Demo Credentials
-
-After running the seed script, the following accounts are available for testing:
-
-**Organizers:**
-- `tech@college.edu` / `password123`
-- `cultural@college.edu` / `password123`
-
-**System Admin:**
-- `admin@college.edu` / `password123`
-
-## 📄 License
-This project is for educational and internal campus purposes.
+This project is for educational and internal campus use.
