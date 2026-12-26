@@ -2,7 +2,11 @@
 
 [Browse campus events](https://student-club-avinash7981.onrender.com)
 
-Student Club brings campus event discovery, team registration and attendance tracking into one application. The public demo starts with four example events and fictional team registrations.
+Find campus events, register a team and track participation. The demo uses fictional registrations.
+
+![Student Club — Students can compare event dates, venues and registration options in the sample catalog.](docs/screenshots/student-club.png)
+
+*Students can compare event dates, venues and registration options in the sample catalog.*
 
 ## Technology stack
 
